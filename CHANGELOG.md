@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Documented the `POST /v1/licenses/activate` and `POST /v1/licenses/deactivate` request and response contract. This SDK still does not ship an HTTP client for those routes.
 - Removed optional in-repo Conan and vcpkg packaging skeletons; install via CMake from GitHub source.
 
 ## [1.0.1] - 2026-10-10
