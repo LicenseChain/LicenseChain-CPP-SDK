@@ -29,6 +29,30 @@ Successful **`POST /v1/licenses/verify`** may include **`license_token`**, **`li
 
 **C++:** This package does not ship a full JWT implementation; integrators own HTTP/JWT. For a runnable JWKS-only reference in .NET, see [LicenseChain-CSharp-SDK/examples/jwks_only](https://github.com/LicenseChain/LicenseChain-CSharp-SDK/tree/main/examples/jwks_only). See [THIN_CLIENT_PARITY](https://docs.licensechain.app/) and [JWKS_THIN_CLIENT_QUICKREF](https://docs.licensechain.app/).
 
+## Device activation contract
+
+This SDK does not include an HTTP client for device activation. Call the same unauthenticated routes used by verify. Products set to explicit activation require the device to activate before verification succeeds.
+
+**`POST /v1/licenses/activate`**
+
+Request JSON:
+
+- `key` or `licenseKey`: the license key
+- `hwuid` or `hardwareId`: the device hardware id
+- `label` (optional): a device label
+
+Success JSON includes `activated`, `alreadyActivated`, `activationToken` (prefix `lca_`), and `hardwareId`. Retrying the same key and device returns the same `activationToken`. A second device on a one-seat license returns HTTP 409 with `hardware_id_mismatch`.
+
+**`POST /v1/licenses/deactivate`**
+
+Request JSON:
+
+- `key` or `licenseKey`: the license key
+- `activationToken`: the token returned by activate
+- `hwuid` or `hardwareId` (optional): the device hardware id
+
+Store `activationToken` from the activate response. Deactivation needs that token.
+
 ## 📦 Installation
 
 ### Method 1: CMake (Recommended)
@@ -128,6 +152,8 @@ All endpoints target the LicenseChain HTTP API at `https://api.licensechain.app/
 | POST | /v1/apps | Create application |
 | GET | /v1/licenses | List licenses |
 | POST | /v1/licenses/verify | Verify license |
+| POST | /v1/licenses/activate | Bind this device |
+| POST | /v1/licenses/deactivate | Release this device |
 | GET | /v1/webhooks | List webhooks |
 | POST | /v1/webhooks | Create webhook |
 | GET | /v1/analytics | Get analytics |
